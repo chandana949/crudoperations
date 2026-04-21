@@ -108,6 +108,7 @@ public class StudentCRUD {
     }
 
     // UPDATE
+ // UPDATE
     public static void updateStudent(Scanner sc) {
         try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD)) {
 
@@ -117,15 +118,24 @@ public class StudentCRUD {
             System.out.print("New Name: ");
             String name = sc.nextLine();
 
-            String sql = "UPDATE students SET name = ? WHERE id = ?";
+            System.out.print("New Age: ");
+            int age = Integer.parseInt(sc.nextLine());
+
+            System.out.print("New Course: ");
+            String course = sc.nextLine();
+
+            String sql = "UPDATE students SET name = ?, age = ?, course = ? WHERE id = ?";
 
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, name);
-            ps.setInt(2, id);
+            ps.setInt(2, age);
+            ps.setString(3, course);
+            ps.setInt(4, id);
+
             if (ps.executeUpdate() > 0)
                 System.out.println("Updated!");
             else
-                System.out.println("Not found");
+                System.out.println("Student not found");
 
         } catch (Exception e) {
             e.printStackTrace();
